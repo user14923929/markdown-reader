@@ -1,0 +1,79 @@
+/* Editor.module.css */
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  border-right: 1px solid var(--border);
+}
+
+/* ── Pane header ─────────────────────────────────────────────── */
+.paneHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.paneLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.paneFilename {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+/* ── Body (line numbers + textarea) ─────────────────────────── */
+.body {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+}
+
+.lineNumbers {
+  width: 44px;
+  padding: 20px 8px 20px 0;
+  background: var(--bg-code);
+  border-right: 1px solid var(--border-light);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  pointer-events: none;
+  flex-shrink: 0;
+}
+.lineNum {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--text-dim);
+  min-height: 21px;
+  display: block;
+}
+
+.textarea {
+  flex: 1;
+  padding: 20px 20px 20px 14px;
+  background: var(--bg-code);
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.75;
+  resize: none;
+  overflow: auto;
+  tab-size: 2;
+}
+.textarea::placeholder { color: var(--text-dim); }

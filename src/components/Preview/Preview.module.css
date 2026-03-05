@@ -1,0 +1,202 @@
+/* Preview.module.css */
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Pane header ─────────────────────────────────────────────── */
+.paneHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 16px;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.paneLabel {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.paneWordCount {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* ── Rendered content ────────────────────────────────────────── */
+.content {
+  flex: 1;
+  padding: 32px 44px;
+  overflow-y: auto;
+  background: var(--bg-base);
+  line-height: 1.85;
+}
+
+/* Staggered fade-in for top-level elements */
+.content > * {
+  animation: fadeSlideIn .2s ease both;
+}
+
+/* ── Headings ────────────────────────────────────────────────── */
+.content :global(h1) {
+  font-family: var(--font-display);
+  font-size: 2.1em;
+  font-weight: 800;
+  color: var(--accent);
+  margin: .3em 0 .6em;
+  letter-spacing: -1px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: .35em;
+}
+.content :global(h2) {
+  font-family: var(--font-display);
+  font-size: 1.5em;
+  font-weight: 600;
+  color: var(--accent-warm);
+  margin: 1.2em 0 .4em;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: .25em;
+}
+.content :global(h3) {
+  font-family: var(--font-display);
+  font-size: 1.2em;
+  font-weight: 600;
+  color: #d4b870;
+  margin: 1em 0 .3em;
+}
+.content :global(h4),
+.content :global(h5),
+.content :global(h6) {
+  font-family: var(--font-display);
+  color: var(--text-secondary);
+  margin: .8em 0 .2em;
+}
+
+/* ── Body text ───────────────────────────────────────────────── */
+.content :global(p)      { color: var(--text-secondary); margin: .6em 0; }
+.content :global(strong) { color: var(--text-primary); font-weight: 700; }
+.content :global(em)     { color: #d8c880; font-style: italic; }
+.content :global(del)    { color: var(--text-muted); text-decoration: line-through; }
+
+/* ── Links ───────────────────────────────────────────────────── */
+.content :global(a) {
+  color: var(--accent-cool);
+  text-decoration: none;
+  border-bottom: 1px dotted rgba(96,180,240,.4);
+  transition: all var(--transition);
+}
+.content :global(a:hover) {
+  color: #a0d8ff;
+  border-bottom-color: var(--accent-cool);
+}
+
+/* ── Blockquote ──────────────────────────────────────────────── */
+.content :global(blockquote) {
+  margin: 1em 0;
+  padding: 12px 20px;
+  border-left: 3px solid var(--accent);
+  background: var(--bg-surface);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ── HR ──────────────────────────────────────────────────────── */
+.content :global(hr) {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.8em 0;
+}
+
+/* ── Lists ───────────────────────────────────────────────────── */
+.content :global(ul),
+.content :global(ol)  { padding-left: 1.5em; color: var(--text-secondary); margin: .5em 0; }
+.content :global(li)  { margin: .25em 0; }
+.content :global(ul li::marker) { color: var(--accent); }
+.content :global(ol li::marker) { color: var(--accent-warm); font-family: var(--font-mono); font-size: 12px; }
+
+/* ── Code blocks ─────────────────────────────────────────────── */
+.content :global(pre) {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  margin: 1em 0;
+  overflow-x: auto;
+  position: relative;
+}
+.content :global(pre::before) {
+  content: attr(data-lang);
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.content :global(pre code) {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-green);
+  line-height: 1.65;
+  background: none;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+}
+
+/* ── Inline code ─────────────────────────────────────────────── */
+.content :global(code) {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--bg-elevated);
+  color: var(--accent);
+  padding: 2px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+}
+
+/* ── Tables ──────────────────────────────────────────────────── */
+.content :global(table) {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.2em 0;
+  font-size: 13.5px;
+}
+.content :global(th) {
+  background: var(--bg-elevated);
+  color: var(--accent);
+  padding: 10px 16px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  border: 1px solid var(--border);
+}
+.content :global(td) {
+  padding: 9px 16px;
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+}
+.content :global(tr:nth-child(even) td) { background: rgba(255,255,255,.015); }
+
+/* ── Images ──────────────────────────────────────────────────── */
+.content :global(img) {
+  max-width: 100%;
+  border-radius: var(--radius-md);
+  margin: .5em 0;
+  display: block;
+}

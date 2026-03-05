@@ -1,0 +1,45 @@
+/* ============================================================
+   variables.css — Design tokens (colors, typography, spacing)
+   ============================================================ */
+
+:root {
+  /* ── Backgrounds ─────────────────────────────────── */
+  --bg-base:     #0d1117;
+  --bg-surface:  #161c27;
+  --bg-elevated: #1e2535;
+  --bg-code:     #131a24;
+
+  /* ── Borders ─────────────────────────────────────── */
+  --border:       #252f42;
+  --border-light: #1e2a3a;
+
+  /* ── Text ────────────────────────────────────────── */
+  --text-primary:   #e4eaf6;
+  --text-secondary: #8a9ab8;
+  --text-muted:     #4a5878;
+  --text-dim:       #2e3e58;
+
+  /* ── Accent palette ──────────────────────────────── */
+  --accent:       #f0c040;
+  --accent-warm:  #e89030;
+  --accent-cool:  #60b4f0;
+  --accent-green: #50d0a0;
+  --accent-red:   #e06060;
+
+  /* ── Radii ───────────────────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* ── Typography ──────────────────────────────────── */
+  --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+  --font-serif:   'Libre Baskerville', Georgia, serif;
+  --font-display: 'Syne', sans-serif;
+
+  /* ── Shadows ─────────────────────────────────────── */
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, .4);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, .5);
+
+  /* ── Transitions ─────────────────────────────────── */
+  --transition: .15s ease;
+}
